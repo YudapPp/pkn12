@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar PKN Interaktif - Materi Lengkap</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --purple: #9b59b6;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 0.5rem;
+        }
+        
+        h2 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem 0;
+        }
+        
+        h3 {
+            color: var(--dark);
+            margin: 1rem 0;
+        }
+        
+        .card {
+            background-color: var(--light);
+            border-left: 5px solid var(--secondary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .card.warning {
+            border-left-color: var(--warning);
+            background-color: #fff8e1;
+        }
+        
+        .card.success {
+            border-left-color: var(--success);
+            background-color: #e8f5e9;
+        }
+        
+        .card.accent {
+            border-left-color: var(--accent);
+            background-color: #ffebee;
+        }
+        
+        .card.purple {
+            border-left-color: var(--purple);
+            background-color: #f3e5f5;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-top: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .soal-container {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .soal-nomor {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            text-align: center;
+            line-height: 36px;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .pilihan {
+            margin: 1rem 0;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 5px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .pilihan:hover {
+            border-color: var(--secondary);
+            background-color: #f0f7ff;
+        }
+        
+        .pilihan.selected {
+            border-color: var(--success);
+            background-color: #e8f5e9;
+        }
+        
+        .pilihan.correct {
+            border-color: var(--success);
+            background-color: #c8e6c9;
+        }
+        
+        .pilihan.incorrect {
+            border-color: var(--accent);
+            background-color: #ffcdd2;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--success);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .score-display {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+        
+        .timer {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .hasil-container {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .hasil-icon {
+            font-size: 5rem;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+        
+        .materi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .materi-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--secondary);
+        }
+        
+        .materi-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .materi-card h3 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .home-hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .home-hero h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            border: none;
+        }
+        
+        .features {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .feature {
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .feature i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .materi-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .materi-section:last-child {
+            border-bottom: none;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        table th {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        table tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .highlight {
+            background-color: #fffacd;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        .definition {
+            background-color: #e3f2fd;
+            padding: 1rem;
+            border-left: 4px solid #2196f3;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .important {
+            background-color: #fff3e0;
+            padding: 1rem;
+            border-left: 4px solid #ff9800;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .quote {
+            font-style: italic;
+            color: #555;
+            border-left: 4px solid #9c27b0;
+            padding-left: 1rem;
+            margin: 1rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .materi-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features {
+                flex-direction: column;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        .tab-container {
+            display: flex;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .jawaban-benar {
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .image-placeholder {
+            background-color: #f0f0f0;
+            border: 2px dashed #ccc;
+            padding: 2rem;
+            text-align: center;
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+        
+        .image-placeholder i {
+            font-size: 3rem;
+            color: #aaa;
+            margin-bottom: 1rem;
+        }
+        
+        .learning-tip {
+            background-color: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .learning-tip i {
+            color: var(--success);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+        
+        .expandable {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        
+        .expandable-header {
+            background-color: #f5f5f5;
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .expandable-content {
+            padding: 1rem;
+            display: none;
+        }
+        
+        .expandable.active .expandable-content {
+            display: block;
+        }
+        
+        .expandable.active .expandable-header i {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-landmark"></i>
+            <span>Belajar PKN Interaktif</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" data-target="home">Beranda</a></li>
+                <li><a href="#" class="nav-link" data-target="materi">Materi Lengkap</a></li>
+                <li><a href="#" class="nav-link" data-target="kuis">Latihan Soal</a></li>
+                <li><a href="#" class="nav-link" data-target="glosarium">Glosarium</a></li>
+                <li><a href="#" class="nav-link" data-target="tentang">Tentang</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <!-- Beranda -->
+        <section id="home" class="section active">
+            <div class="home-hero">
+                <h1>Portal Pembelajaran PKN Interaktif</h1>
+                <p>Platform lengkap untuk belajar Pendidikan Kewarganegaraan dengan cara yang menyenangkan dan efektif!</p>
+                <p>Pelajari materi mendalam, latih pemahaman dengan ribuan soal, dan ukur kemampuan Anda dengan kuis interaktif.</p>
+                <a href="#" class="btn btn-large start-learning">Mulai Belajar Sekarang</a>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Materi Super Lengkap</h3>
+                    <p>Materi PKN dari dasar hingga lanjutan dengan penjelasan mendalam dan contoh nyata.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>50+ Soal Latihan</h3>
+                    <p>Latihan soal dengan variasi tingkat kesulitan dan sistem penilaian otomatis.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Progress Tracking</h3>
+                    <p>Pantau perkembangan belajar Anda dengan sistem tracking yang terintegrasi.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>Mengapa PKN Penting?</h2>
+                <p>Pendidikan Kewarganegaraan (PKN) adalah mata pelajaran fundamental yang membentuk karakter warga negara yang baik dan bertanggung jawab. Melalui PKN, kita belajar:</p>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>Memahami dasar negara Pancasila dan konstitusi UUD 1945</li>
+                    <li>Mengetahui sistem hukum dan perundang-undangan di Indonesia</li>
+                    <li>Memahami hak dan kewajiban sebagai warga negara Indonesia</li>
+                    <li>Mengenal lembaga-lembaga negara dan fungsinya dalam sistem ketatanegaraan</li>
+                    <li>Membangun kesadaran hukum dan sikap taat hukum dalam kehidupan sehari-hari</li>
+                    <li>Mengembangkan kemampuan berpikir kritis terhadap isu-isu kebangsaan</li>
+                </ul>
+                
+                <div class="learning-tip">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>
+                        <strong>Tips Belajar:</strong> Pelajari PKN secara bertahap, mulai dari konsep dasar hingga penerapannya dalam kehidupan nyata. Gunakan contoh-contoh kasus untuk memahami penerapan teori.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="materi-grid">
+                <div class="materi-card">
+                    <h3><i class="fas fa-flag"></i> Pancasila</h3>
+                    <p>Pelajari sejarah perumusan, nilai-nilai, dan implementasi Pancasila dalam kehidupan berbangsa dan bernegara.</p>
+                </div>
+                <div class="materi-card">
+                    <h3><i class="fas fa-gavel"></i> Sistem Hukum</h3>
+                    <p>Pahami hierarki perundang-undangan, jenis-jenis hukum, dan sistem peradilan di Indonesia.</p>
+                </div>
+                <div class="materi-card">
+                    <h3><i class="fas fa-balance-scale"></i> Hak & Kewajiban</h3>
+                    <p>Ketahui hak-hak konstitusional warga negara dan kewajiban yang harus dipenuhi dalam kehidupan bermasyarakat.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Materi Lengkap -->
+        <section id="materi" class="section">
+            <h1>Materi Pembelajaran PKN Lengkap</h1>
+            <p>Berikut adalah materi lengkap Pendidikan Kewarganegaraan yang disusun secara sistematis untuk memudahkan pembelajaran.</p>
+            
+            <div class="tab-container">
+                <div class="tab active" data-tab="pancasila">Pancasila</div>
+                <div class="tab" data-tab="hukum">Sistem Hukum</div>
+                <div class="tab" data-tab="norma">Norma Sosial</div>
+                <div class="tab" data-tab="hak">Hak & Kewajiban</div>
+                <div class="tab" data-tab="lembaga">Lembaga Negara</div>
+                <div class="tab" data-tab="demokrasi">Demokrasi</div>
+                <div class="tab" data-tab="ham">HAM</div>
+            </div>
+            
+            <!-- Tab Pancasila -->
+            <div class="tab-content active" id="pancasila">
+                <div class="materi-section">
+                    <h2>Pancasila sebagai Dasar Negara</h2>
+                    <div class="definition">
+                        <p><strong>Definisi:</strong> Pancasila adalah dasar negara Indonesia yang terdiri dari lima sila yang menjadi pedoman hidup bangsa Indonesia. Pancasila dirumuskan oleh para pendiri bangsa dan tercantum dalam Pembukaan UUD 1945 alinea keempat.</p>
+                    </div>
+                    
+                    <h3>Sejarah Perumusan Pancasila</h3>
+                    <p>Pancasila dirumuskan dalam sidang <span class="highlight">BPUPKI (Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia)</span> yang berlangsung pada tanggal 29 Mei - 1 Juni 1945. Berikut kronologi lengkapnya:</p>
+                    
+                    <div class="expandable">
+                        <div class="expandable-header">
+                            <span>Kronologi Perumusan Pancasila</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="expandable-content">
+                            <ol>
+                                <li><strong>29 Mei 1945:</strong> Sidang pertama BPUPKI, Mr. Muhammad Yamin mengusulkan dasar negara</li>
+                                <li><strong>31 Mei 1945:</strong> Prof. Dr. Soepomo menyampaikan pandangan tentang dasar negara</li>
+                                <li><strong>1 Juni 1945:</strong> Ir. Soekarno menyampaikan pidato tentang Pancasila sebagai dasar negara</li>
+                                <li><strong>22 Juni 1945:</strong> Panitia Sembilan berhasil merumuskan Piagam Jakarta (Jakarta Charter)</li>
+                                <li><strong>18 Agustus 1945:</strong> PPKI menetapkan Pancasila sebagai dasar negara dengan perubahan pada sila pertama</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <h3>Tokoh Perumus Pancasila</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tokoh</th>
+                                <th>Peran</th>
+                                <th>Rumusan yang Diusulkan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Ir. Soekarno</strong></td>
+                                <td>Mengusulkan lima dasar negara yang disebut Pancasila</td>
+                                <td>1. Kebangsaan Indonesia<br>2. Internasionalisme<br>3. Mufakat atau Demokrasi<br>4. Kesejahteraan Sosial<br>5. Ketuhanan Yang Maha Esa</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mr. Muhammad Yamin</strong></td>
+                                <td>Mengusulkan lima asas dasar negara</td>
+                                <td>1. Peri Kebangsaan<br>2. Peri Kemanusiaan<br>3. Peri Ketuhanan<br>4. Peri Kerakyatan<br>5. Kesejahteraan Rakyat</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Prof. Dr. Soepomo</strong></td>
+                                <td>Mengemukakan konsep negara integralistik</td>
+                                <td>1. Persatuan<br>2. Kekeluargaan<br>3. Keseimbangan Lahir Batin<br>4. Musyawarah<br>5. Keadilan Sosial</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>Rumusan Final Pancasila</h3>
+                    <p>Setelah melalui proses panjang, rumusan final Pancasila yang tercantum dalam Pembukaan UUD 1945 alinea keempat adalah:</p>
+                    <ol style="margin-left: 1.5rem; font-weight: 500;">
+                        <li><span class="highlight">Ketuhanan Yang Maha Esa</span></li>
+                        <li><span class="highlight">Kemanusiaan yang Adil dan Beradab</span></li>
+                        <li><span class="highlight">Persatuan Indonesia</span></li>
+                        <li><span class="highlight">Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan</span></li>
+                        <li><span class="highlight">Keadilan Sosial bagi Seluruh Rakyat Indonesia</span></li>
+                    </ol>
+                </div>
+                
+                <div class="materi-section">
+                    <h2>Kedudukan dan Fungsi Pancasila</h2>
+                    
+                    <h3>Kedudukan Pancasila</h3>
+                    <ul>
+                        <li><strong>Sebagai Dasar Negara:</strong> Landasan fundamental dalam penyelenggaraan negara</li>
+                        <li><strong>Sebagai Ideologi Negara:</strong> Pandangan hidup bangsa Indonesia</li>
+                        <li><strong>Sebagai Sumber dari Segala Sumber Hukum:</strong> Semua peraturan perundang-undangan harus bersumber dari Pancasila</li>
+                        <li><strong>Sebagai Pandangan Hidup:</strong> Pedoman dalam kehidupan bermasyarakat, berbangsa, dan bernegara</li>
+                        <li><strong>Sebagai Jiwa Bangsa Indonesia:</strong> Menjiwai seluruh aspek kehidupan bangsa</li>
+                    </ul>
+                    
+                    <h3>Fungsi Pancasila</h3>
+                    <div class="card purple">
+                        <ul>
+                            <li><strong>Fungsi Regulatif:</strong> Mengatur kehidupan bernegara dan pemerintahan</li>
+                            <li><strong>Fungsi Integratif:</strong> Memersatukan bangsa Indonesia yang majemuk</li>
+                            <li><strong>Fungsi Identitas:</strong> Menjadi ciri khas dan identitas bangsa Indonesia</li>
+                            <li><strong>Fungsi Motivasi:</strong> Memberi semangat dalam pembangunan nasional</li>
+                            <li><strong>Fungsi Filter Budaya:</strong> Menyaring budaya asing yang masuk ke Indonesia</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="materi-section">
+                    <h2>Nilai-nilai Pancasila</h2>
+                    
+                    <h3>Nilai Dasar Pancasila</h3>
+                    <p>Pancasila mengandung tiga jenis nilai yang saling berkaitan:</p>
+                    
+                    <div class="card success">
+                        <h4>1. Nilai Dasar</h4>
+                        <p>Nilai-nilai fundamental yang bersifat tetap dan tidak berubah:</p>
+                        <ul>
+                            <li><strong>Nilai Ketuhanan:</strong> Pengakuan terhadap keberadaan Tuhan sebagai causa prima</li>
+                            <li><strong>Nilai Kemanusiaan:</strong> Pengakuan terhadap martabat manusia</li>
+                            <li><strong>Nilai Persatuan:</strong> Menempatkan persatuan dan kesatuan di atas kepentingan pribadi</li>
+                            <li><strong>Nilai Kerakyatan:</strong> Kedaulatan berada di tangan rakyat</li>
+                            <li><strong>Nilai Keadilan:</strong> Keadilan sosial bagi seluruh rakyat Indonesia</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>2. Nilai Instrumental</h4>
+                        <p>Penjabaran nilai dasar dalam bentuk peraturan perundang-undangan dan kebijakan negara, seperti:</p>
+                        <ul>
+                            <li>UUD 1945 dan perubahannya</li>
+                            <li>Ketetapan MPR</li>
+                            <li>Undang-undang</li>
+                            <li>Peraturan pemerintah</li>
+                            <li>Peraturan daerah</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card warning">
+                        <h4>3. Nilai Praksis</h4>
+                        <p>Penerapan nilai-nilai Pancasila dalam kehidupan sehari-hari:</p>
+                        <ul>
+                            <li><strong>Sila 1:</strong> Menghormati kebebasan beribadah agama lain</li>
+                            <li><strong>Sila 2:</strong> Menghargai dan menjunjung nilai kemanusiaan</li>
+                            <li><strong>Sila 3:</strong> Menumbuhkan kerelaan berkorban untuk kepentingan bangsa dan negara</li>
+                            <li><strong>Sila 4:</strong> Mengedepankan musyawarah ketika mengambil keputusan</li>
+                            <li><strong>Sila 5:</strong> Menghargai karya orang lain dan tidak melakukan korupsi</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="materi-section">
+                    <h2>Implementasi Pancasila dalam Kehidupan</h2>
+                    
+                    <h3>Implementasi di Berbagai Bidang</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Bidang</th>
+                                <th>Implementasi Pancasila</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Politik</strong></td>
+                                <td>Penyelenggaraan pemilu yang demokratis, penghormatan terhadap HAM, dan pemerintahan yang transparan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ekonomi</strong></td>
+                                <td>Ekonomi kerakyatan yang berkeadilan, pemberantasan korupsi, dan pemerataan pembangunan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sosial Budaya</strong></td>
+                                <td>Menghormati keragaman budaya, menjaga persatuan, dan mengembangkan sikap toleransi</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pertahanan & Keamanan</strong></td>
+                                <td>Sistem pertahanan semesta, menjaga kedaulatan negara, dan menciptakan keamanan nasional</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hukum</strong></td>
+                                <td>Penegakan hukum yang adil, tidak diskriminatif, dan berlandaskan Pancasila</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="learning-tip">
+                        <i class="fas fa-lightbulb"></i>
+                        <div>
+                            <strong>Catatan Penting:</strong> Pancasila bukan hanya untuk dihafal, tetapi harus dipahami dan diamalkan dalam kehidupan sehari-hari. Implementasi Pancasila adalah kunci keberhasilan bangsa Indonesia menghadapi tantangan global.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab Sistem Hukum -->
+            <div class="tab-content" id="hukum">
+                <div class="materi-section">
+                    <h2>Sistem Hukum di Indonesia</h2>
+                    <div class="definition">
+                        <p><strong>Definisi:</strong> Indonesia adalah negara hukum yang berdasarkan Pancasila dan UUD 1945. Sistem hukum Indonesia menganut sistem hukum campuran dengan pengaruh hukum adat, hukum Islam, dan hukum Barat (terutama hukum Belanda).</p>
+                    </div>
+                    
+                    <h3>Unsur-unsur Hukum</h3>
+                    <p>Menurut para ahli, hukum memiliki beberapa unsur pokok:</p>
+                    <ul>
+                        <li><strong>Peraturan mengenai tingkah laku manusia</strong> dalam pergaulan masyarakat</li>
+                        <li><strong>Ditetapkan oleh lembaga resmi yang berwenang</strong> atau badan yang sah</li>
+                        <li><strong>Bersifat memaksa</strong> dan mengikat semua orang</li>
+                        <li><strong>Adanya sanksi</strong> bagi pelanggarnya</li>
+                        <li><strong>Bertujuan untuk mengatur ketertiban</strong> dan keadilan dalam masyarakat</li>
+                    </ul>
+                    
+                    <div class="important">
+                        <p><strong>Penting:</strong> Prinsip negara hukum (rechtstaat) di Indonesia ditegaskan dalam Pasal 1 Ayat (3) UUD 1945: "Negara Indonesia adalah negara hukum."</p>
+                    </div>
+                </div>
+                
+                <div class="materi-section">
+                    <h2>Sumber Hukum di Indonesia</h2>
+                    <p>Menurut Pasal 7 Ayat (1) UU No. 12 Tahun 2011 yang telah diubah dengan UU No. 13 Tahun 2022, tata urutan perundang-undangan di Indonesia adalah:</p>
+                    
+                    <div class="card accent">
+                        <ol>
+                            <li><strong>Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 (UUD 1945)</strong></li>
+                            <li><strong>Ketetapan Majelis Permusyawaratan Rakyat (Tap MPR)</strong></li>
+                            <li><strong>Undang-Undang (UU) / Peraturan Pemerintah Pengganti Undang-Undang (Perppu)</strong></li>
+                            <li><strong>Peraturan Pemerintah (PP)</strong></li>
+                            <li><strong>Peraturan Presiden (Perpres)</strong></li>
+                            <li><strong>Peraturan Daerah (Perda) Provinsi</strong></li>
+                            <li><strong>Peraturan Daerah (Perda) Kabupaten/Kota</strong></li>
+                        </ol>
+                    </div>
+                    
+                    <h3>Jenis-jenis Hukum di Indonesia</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Klasifikasi</th>
+                                <th>Jenis Hukum</th>
+                                <th>Contoh</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="2"><strong>Berdasarkan Sumbernya</strong></td>
+                                <td>Hukum Undang-undang</td>
+                                <td>KUHP, KUH Perdata</td>
+                            </tr>
+                            <tr>
+                                <td>Hukum Kebiasaan (Adat)</td>
+                                <td>Hukum adat di berbagai daerah</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="2"><strong>Berdasarkan Isinya</strong></td>
+                                <td>Hukum Publik</td>
+                                <td>Hukum Pidana, Hukum Tata Negara</td>
+                            </tr>
+                            <tr>
+                                <td>Hukum Privat</td>
+                                <td>Hukum Perdata, Hukum Dagang</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="2"><strong>Berdasarkan Bentuknya</strong></td>
+                                <td>Hukum Tertulis</td>
+                                <td>UUD, UU, Peraturan Daerah</td>
+                            </tr>
+                            <tr>
+                                <td>Hukum Tidak Tertulis</td>
+                                <td>Hukum adat, konvensi ketatanegaraan</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="materi-section">
+                    <h2>Sistem Peradilan di Indonesia</h2>
+                    
+                    <h3>Lembaga Peradilan</h3>
+                    <p>Sistem peradilan di Indonesia terdiri dari:</p>
+                    <ul>
+                        <li><strong>Mahkamah Agung (MA):</strong> Lembaga peradilan tertinggi</li>
+                        <li><strong>Mahkamah Konstitusi (MK):</strong> Menguji undang-undang terhadap UUD 1945</li>
+                        <li><strong>Peradilan Umum:</strong> Mengadili perkara pidana dan perdata untuk masyarakat umum</li>
+                        <li><strong>Peradilan Agama:</strong> Mengadili perkara-perkara antara orang Islam</li>
+                        <li><strong>Peradilan Militer:</strong> Mengadili anggota TNI dan yang dipersamakan</li>
+                        <li><strong>Peradilan Tata Usaha Negara:</strong> Mengadili sengketa tata usaha negara</li>
+                    </ul>
+                    
+                    <h3>Asas-asas Hukum</h3>
+                    <div class="card">
+                        <ul>
+                            <li><strong>Asas Praduga Tidak Bersalah (Presumption of Innocence):</strong> Setiap orang dianggap tidak bersalah sampai dibuktikan kesalahannya</li>
+                            <li><strong>Asas Equality Before the Law:</strong> Semua orang sama di depan hukum</li>
+                            <li><strong>Asas Legalitas (Nullum Delictum Nulla Poena Sine Praevia Lege Poenali):</strong> Tidak ada perbuatan pidana tanpa undang-undang yang mengaturnya</li>
+                            <li><strong>Asas Ne Bis in Idem:</strong> Tidak dapat diadili dua kali untuk perkara yang sama</li>
+                            <li><strong>Asas Audi et Alteram Partem:</strong> Mendengarkan kedua belah pihak</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="materi-section">
+                    <h2>Contoh Kasus Pelanggaran Hukum dan Sanksinya</h2>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Jenis Pelanggaran</th>
+                                <th>Definisi</th>
+                                <th>Pasal yang Dilanggar</th>
+                                <th>Sanksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Pencurian</strong></td>
+                                <td>Mengambil barang milik orang lain tanpa izin</td>
+                                <td>Pasal 362 KUHP</td>
+                                <td>Penjara maksimal 5 tahun</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Penggelapan</strong></td>
+                                <td>Menggunakan barang titipan untuk kepentingan pribadi</td>
+                                <td>Pasal 372 KUHP</td>
+                                <td>Penjara maksimal 4 tahun</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Perampokan</strong></td>
+                                <td>Mengambil barang dengan kekerasan atau ancaman</td>
+                                <td>Pasal 365 KUHP</td>
+                                <td>Penjara maksimal 12 tahun</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pembunuhan</strong></td>
+                                <td>Menghilangkan nyawa orang lain</td>
+                                <td>Pasal 338 KUHP</td>
+                                <td>Penjara maksimal 15 tahun</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pembunuhan Berencana</strong></td>
+                                <td>Menghilangkan nyawa orang lain dengan rencana</td>
+                                <td>Pasal 340 KUHP</td>
+                                <td>Penjara seumur hidup atau mati</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Korupsi</strong></td>
+                                <td>Menyalahgunakan wewenang untuk keuntungan pribadi</td>
+                                <td>UU No. 31 Tahun 1999</td>
+                                <td>Penjara seumur hidup atau maksimal 20 tahun + denda</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="quote">
+                        "Ubi societas ibi ius" - Di mana ada masyarakat, di situ ada hukum. Pepatah Latin ini menunjukkan bahwa hukum muncul bersamaan dengan adanya masyarakat.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab Norma Sosial -->
+            <div class="tab-content" id="norma">
+                <div class="materi-section">
+                    <h2>Norma Sosial dalam Masyarakat</h2>
+                    <div class="definition">
+                        <p><strong>Definisi:</strong> Norma adalah aturan atau pedoman yang mengatur perilaku manusia dalam masyarakat. Norma berfungsi untuk menciptakan ketertiban, keamanan, dan kenyamanan dalam kehidupan bermasyarakat.</p>
+                    </div>
+                    
+                    <h3>Fungsi Norma dalam Masyarakat</h3>
+                    <ul>
+                        <li><strong>Fungsi Regulatif:</strong> Mengatur perilaku masyarakat agar sesuai dengan nilai-nilai yang berlaku</li>
+                        <li><strong>Fungsi Kontrol Sosial:</strong> Mengendalikan perilaku menyimpang dalam masyarakat</li>
+                        <li><strong>Fungsi Integratif:</strong> Memersatukan masyarakat dengan aturan yang sama</li>
+                        <li><strong>Fungsi Stabilitas:</strong> Menjaga ketertiban dan stabilitas sosial</li>
+                        <li><strong>Fungsi Edukatif:</strong> Mendidik masyarakat untuk berperilaku sesuai norma</li>
+                    </ul>
+                </div>
+                
+                <div class="materi-section">
+                    <h2>Jenis-jenis Norma</h2>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Jenis Norma</th>
+                                <th>Sumber</th>
+                                <th>Sanksi</th>
+                                <th>Contoh</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Norma Agama</strong></td>
+                                <td>Kitab suci masing-masing agama</td>
+                                <td>Sanksi spiritual (dosa, pahala)</td>
+                                <td>Beribadah sesuai ajaran agama, tidak mencuri, tidak berdusta</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Norma Kesusilaan</strong></td>
+                                <td>Hati nurani manusia</td>
+                                <td>Rasa penyesalan, dikucilkan masyarakat</td>
+                                <td>Berbuat jujur, tidak menyakiti orang lain, menghormati orang lain</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Norma Kesopanan</strong></td>
+                                <td>Tata pergaulan masyarakat</td>
+                                <td>Celaan, dikucilkan dari pergaulan</td>
+                                <td>Mengucapkan salam, berpakaian sopan, menghormati yang lebih tua</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Norma Hukum</strong></td>
+                                <td>Peraturan perundang-undangan</td>
+                                <td>Sanksi fisik (denda, penjara)</td>
+                                <td>Membayar pajak, menaati rambu lalu lintas, tidak melakukan korupsi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>Perbedaan Norma Hukum dengan Norma Lainnya</h3>
+                    <div class="card warning">
+                        <p><strong>Norma hukum memiliki karakteristik khusus:</strong></p>
+                        <ul>
+                            <li><strong>Bersifat memaksa</strong> dan mengikat semua warga negara</li>
+                            <li><strong>Dibuat oleh lembaga yang berwenang</strong> (legislatif, eksekutif)</li>
+                            <li><strong>Memiliki sanksi yang tegas</strong> dan nyata (denda, penjara)</li>
+                            <li><strong>Ditulis secara formal</strong> dalam peraturan perundang-undangan</li>
+                            <li><strong>Bertujuan menciptakan ketertiban</strong> dan keadilan dalam masyarakat</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="materi-section">
+                    <h2>Tingkatan Norma Menurut Hans Kelsen</h2>
+                    <p>Ahli hukum Hans Kelsen mengemukakan teori hierarki norma (Stufentheorie):</p>
+                    
+                    <div class="card purple">
+                        <ol>
+                            <li><strong>Norma Dasar (Grundnorm):</strong> Pancasila sebagai norma tertinggi</li>
+                            <li><strong>Norma Konstitusi:</strong> UUD 1945 sebagai konstitusi negara</li>
+                            <li><strong>Norma Undang-undang:</strong> Peraturan perundang-undangan di bawah UUD</li>
+                            <li><strong>Norma Peraturan Pelaksana:</strong> Peraturan pemerintah, peraturan presiden, dll.</li>
+                            <li><strong>Norma Individual:</strong> Keputusan hakim atau keputusan administrasi</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="learning-tip">
+                        <i class="fas fa-lightbulb"></i>
+                        <div>
+                            <strong>Konsep Penting:</strong> Semua norma di bawahnya harus sesuai dan tidak boleh bertentangan dengan norma di atasnya. Ini disebut asas konstitusionalitas dan legalitas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab Hak & Kewajiban -->
+            <div class="tab-content" id="hak">
+                <div class="materi-section">
+                    <h2>Hak dan Kewajiban Warga Negara</h2>
+                    <div class="definition">
+                        <p><strong>Definisi:</strong> Hak adalah segala sesuatu yang harus diperoleh atau diterima oleh setiap orang sejak lahir. Kewajiban adalah segala sesuatu yang harus dilaksanakan dengan penuh tanggung jawab. Hak dan kewajiban harus dilaksanakan secara seimbang.</p>
+                    </div>
+                    
+                    <h3>Hak Warga Negara Indonesia (Berdasarkan UUD 1945)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Jenis Hak</th>
+                                <th>Pasal UUD 1945</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Hak atas pekerjaan dan penghidupan yang layak</strong></td>
+                                <td>Pasal 27 Ayat (2)</td>
+                                <td>Setiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hak berserikat dan berkumpul</strong></td>
+                                <td>Pasal 28</td>
+                                <td>Kemerdekaan berserikat dan berkumpul, mengeluarkan pikiran dengan lisan dan tulisan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hak beragama dan beribadah</strong></td>
+                                <td>Pasal 29 Ayat (2)</td>
+                                <td>Negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hak mendapatkan pendidikan</strong></td>
+                                <td>Pasal 31 Ayat (1)</td>
+                                <td>Setiap warga negara berhak mendapat pendidikan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hak memperoleh fasilitas kesehatan</strong></td>
+                                <td>Pasal 34 Ayat (3)</td>
+                                <td>Negara bertanggung jawab atas penyediaan fasilitas pelayanan kesehatan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hak untuk hidup dan mempertahankan kehidupan</strong></td>
+                                <td>Pasal 28A</td>
+                                <td>Setiap orang berhak untuk hidup serta berhak mempertahankan hidup dan kehidupannya</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="materi-section">
+                    <h2>Kewajiban Warga Negara Indonesia</h2>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Jenis Kewajiban</th>
+                                <th>Pasal UUD 1945</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Menjunjung tinggi hukum dan pemerintahan</strong></td>
+                                <td>Pasal 27 Ayat (1)</td>
+                                <td>Segala warga negara bersamaan kedudukannya dalam hukum dan pemerintahan dan wajib menjunjung hukum dan pemerintahan itu</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ikut serta dalam upaya pembelaan negara</strong></td>
+                                <td>Pasal 30 Ayat (1)</td>
+                                <td>Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mengikuti pendidikan dasar</strong></td>
+                                <td>Pasal 31 Ayat (2)</td>
+                                <td>Setiap warga negara wajib mengikuti pendidikan dasar dan pemerintah wajib membiayainya</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Menghormati hak asasi orang lain</strong></td>
+                                <td>Pasal 28J Ayat (1)</td>
+                                <td>Setiap orang wajib menghormati hak asasi manusia orang lain</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tunduk pada pembatasan yang ditetapkan undang-undang</strong></td>
+                                <td>Pasal 28J Ayat (2)</td>
+                                <td>Dalam menjalankan hak dan kebebasannya, setiap orang wajib tunduk pada pembatasan yang ditetapkan undang-undang</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Membayar pajak</strong></td>
+                                <td>UU No. 28 Tahun 2007</td>
+                                <td>Setiap warga negara wajib membayar pajak untuk pembangunan negara</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="important">
+                        <p><strong>Prinsip Keseimbangan:</strong> Tidak ada hak tanpa kewajiban, dan tidak ada kewajiban tanpa hak. Hak dan kewajiban warga negara harus dilaksanakan secara seimbang untuk menciptakan masyarakat yang adil dan makmur.</p>
+                    </div>
+                </div>
+                
+                <div class="materi-section">
+                    <h2>Hak Asasi Manusia (HAM) di Indonesia</h2>
+                    
+                    <h3>Klasifikasi HAM</h3>
+                    <div class="card">
+                        <ul>
+                            <li><strong>Hak Sipil dan Politik (Generasi Pertama):</strong> Hak hidup, hak kebebasan, hak persamaan di depan hukum</li>
+                            <li><strong>Hak Ekonomi, Sosial dan Budaya (Generasi Kedua):</strong> Hak atas pekerjaan, hak atas pendidikan, hak atas kesehatan</li>
+                            <li><strong>Hak Solidaritas (Generasi Ketiga):</strong> Hak atas perdamaian, hak atas lingkungan hidup yang baik, hak pembangunan</li>
+                        </ul>
+                    </div>
+                    
+                    <h3>Lembaga Perlindungan HAM di Indonesia</h3>
+                    <ul>
+                        <li><strong>Komnas HAM (Komisi Nasional Hak Asasi Manusia):</strong> Lembaga negara independen yang berfungsi mengkaji, meneliti, menyebarluaskan, dan memantau pelaksanaan HAM</li>
+                        <li><strong>Komnas Perempuan (Komisi Nasional Anti Kekerasan terhadap Perempuan):</strong> Lembaga independen untuk penghapusan kekerasan terhadap perempuan</li>
+                        <li><strong>Komisi Perlindungan Anak Indonesia (KPAI):</strong> Lembaga independen untuk perlindungan anak</li>
+                        <li><strong>Pengadilan HAM:</strong> Mengadili pelanggaran HAM yang berat (genosida, kejahatan terhadap kemanusiaan)</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "Hak asasi manusia adalah hak yang melekat pada diri setiap manusia sejak lahir, bersifat universal, dan tidak dapat dicabut oleh siapapun." - Deklarasi Universal HAM 1948
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab Lembaga Negara -->
+            <div class="tab-content" id="lembaga">
+                <div class="materi-section">
+                    <h2>Sistem Ketatanegaraan Indonesia</h2>
+                    <div class="definition">
+                        <p><strong>Definisi:</strong> Sistem ketatanegaraan Indonesia menganut sistem pemerintahan presidensial dengan pembagian kekuasaan (separation of power) antara legislatif, eksekutif, dan yudikatif.</p>
+                    </div>
+                    
+                    <h3>Lembaga-lembaga Negara Berdasarkan UUD 1945</h3>
+                    
+                    <div class="card accent">
+                        <h4>1. Lembaga Legislatif (Pembuat Undang-undang)</h4>
+                        <ul>
+                            <li><strong>Majelis Permusyawaratan Rakyat (MPR):</strong> Lembaga tertinggi negara yang berwenang mengubah dan menetapkan UUD</li>
+                            <li><strong>Dewan Perwakilan Rakyat (DPR):</strong> Lembaga perwakilan rakyat yang membentuk undang-undang</li>
+                            <li><strong>Dewan Perwakilan Daerah (DPD):</strong> Lembaga perwakilan daerah yang mengajukan dan membahas RUU terkait otonomi daerah</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>2. Lembaga Eksekutif (Pelaksana Undang-undang)</h4>
+                        <ul>
+                            <li><strong>Presiden:</strong> Kepala negara dan kepala pemerintahan, memegang kekuasaan pemerintahan</li>
+                            <li><strong>Wakil Presiden:</strong> Membantu presiden dalam menjalankan tugasnya</li>
+                            <li><strong>Menteri-menteri:</strong> Pembantu presiden yang memimpin departemen/kementerian</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card success">
+                        <h4>3. Lembaga Yudikatif (Pengawas dan Penegak Hukum)</h4>
+                        <ul>
+                            <li><strong>Mahkamah Agung (MA):</strong> Lembaga peradilan tertinggi di Indonesia</li>
+                            <li><strong>Mahkamah Konstitusi (MK):</strong> Menguji undang-undang terhadap UUD 1945</li>
+                            <li><strong>Komisi Yudisial (KY):</strong> Mengusulkan pengangkatan hakim agung dan menjaga kehormatan hakim</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card purple">
+                        <h4>4. Lembaga Negara Lainnya</h4>
+                        <ul>
+                            <li><strong>Badan Pemeriksa Keuangan (BPK):</strong> Memeriksa pengelolaan keuangan negara</li>
+                            <li><strong>Badan Intelijen Negara (BIN):</strong> Melaksanakan tugas intelijen negara</li>
+                            <li><strong>Tentara Nasional Indonesia (TNI):</strong> Alat pertahanan negara</li>
+                            <li><strong>Kepolisian Negara Republik Indonesia (Polri):</strong> Alat keamanan negara</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="materi-section">
+                    <h2>Fungsi dan Wewenang Lembaga Negara</h2>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Lembaga</th>
+                                <th>Fungsi Utama</th>
+                                <th>Wewenang</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>MPR</strong></td>
+                                <td>Lembaga tertinggi negara</td>
+                                <td>Mengubah dan menetapkan UUD, melantik presiden dan wakil presiden</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DPR</strong></td>
+                                <td>Legislasi, anggaran, pengawasan</td>
+                                <td>Membentuk UU, menyusun APBN, mengawasi pemerintahan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DPD</strong></td>
+                                <td>Perwakilan daerah</td>
+                                <td>Mengajukan RUU terkait otonomi daerah, ikut membahas RUU tertentu</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Presiden</strong></td>
+                                <td>Kepala negara dan pemerintahan</td>
+                                <td>Memegang kekuasaan pemerintahan, membuat peraturan pemerintah</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MA</strong></td>
+                                <td>Peradilan tertinggi</td>
+                                <td>Mengadili pada tingkat kasasi, menguji peraturan perundang-undangan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MK</strong></td>
+                                <td>Penjaga konstitusi</td>
+                                <td>Menguji UU terhadap UUD, memutus sengketa kewenangan lembaga negara</td>
+                            </tr>
+                            <tr>
+                                <td><strong>BPK</strong></td>
+                                <td>Pemeriksa keuangan</td>
+                                <td>Memeriksa pengelolaan keuangan negara, hasil pemeriksaan diserahkan ke DPR</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="learning-tip">
+                        <i class="fas fa-lightbulb"></i>
+                        <div>
+                            <strong>Check and Balances:</strong> Sistem ketatanegaraan Indonesia menganut prinsip check and balances (saling mengawasi dan mengimbangi) antar lembaga negara untuk mencegah penyalahgunaan kekuasaan.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab Demokrasi -->
+            <div class="tab-content" id="demokrasi">
+                <div class="materi-section">
+                    <h2>Demokrasi di Indonesia</h2>
+                    <div class="definition">
+                        <p><strong>Definisi:</strong> Demokrasi adalah sistem pemerintahan di mana kedaulatan berada di tangan rakyat dan dilaksanakan menurut konstitusi. Indonesia menganut demokrasi Pancasila yang berlandaskan nilai-nilai Pancasila.</p>
+                    </div>
+                    
+                    <h3>Prinsip-prinsip Demokrasi</h3>
+                    <div class="card">
+                        <ul>
+                            <li><strong>Kedaulatan Rakyat:</strong> Rakyat sebagai pemegang kekuasaan tertinggi</li>
+                            <li><strong>Perlindungan Hak Asasi Manusia:</strong> Penghormatan dan perlindungan HAM</li>
+                            <li><strong>Persamaan di Depan Hukum:</strong> Semua warga negara sama kedudukannya dalam hukum</li>
+                            <li><strong>Partisipasi Rakyat:</strong> Keterlibatan rakyat dalam pengambilan keputusan politik</li>
+                            <li><strong>Pemilu yang Bebas dan Adil:</strong> Pemilihan umum sebagai sarana perwujudan kedaulatan rakyat</li>
+                            <li><strong>Kebebasan Pers dan Berekspresi:</strong> Kebebasan mengemukakan pendapat</li>
+                            <li><strong>Pembagian Kekuasaan:</strong> Pemisahan kekuasaan legislatif, eksekutif, dan yudikatif</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="materi-section">
+                    <h2>Sejarah Perkembangan Demokrasi di Indonesia</h2>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Periode</th>
+                                <th>Bentuk Demokrasi</th>
+                                <th>Ciri-ciri</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1945-1959</strong></td>
+                                <td>Demokrasi Liberal/Parlementer</td>
+                                <td>Sistem multipartai, kabinet parlementer, perdana menteri memimpin pemerintahan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1959-1965</strong></td>
+                                <td>Demokrasi Terpimpin</td>
+                                <td>Kekuasaan terpusat pada presiden, peran partai politik terbatas, dominasi militer</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1966-1998</strong></td>
+                                <td>Demokrasi Pancasila (Orde Baru)</td>
+                                <td>Sistem pemilu terbatas, dominasi Golkar, kontrol ketat terhadap partai politik</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1998-Sekarang</strong></td>
+                                <td>Demokrasi Reformasi</td>
+                                <td>Pemilu multipartai bebas, kebebasan pers, otonomi daerah, desentralisasi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>Pemilihan Umum di Indonesia</h3>
+                    <p>Pemilu dilaksanakan setiap 5 tahun sekali untuk memilih:</p>
+                    <ul>
+                        <li><strong>Presiden dan Wakil Presiden</strong></li>
+                        <li><strong>Anggota DPR (Dewan Perwakilan Rakyat)</strong></li>
+                        <li><strong>Anggota DPD (Dewan Perwakilan Daerah)</strong></li>
+                        <li><strong>Anggota DPRD (Dewan Perwakilan Rakyat Daerah) Provinsi dan Kabupaten/Kota</strong></li>
+                    </ul>
+                    
+                    <div class="important">
+                        <p><strong>Asas Pemilu:</strong> Pemilu di Indonesia dilaksanakan dengan asas LUBER JURDIL (Langsung, Umum, Bebas, Rahasia, Jujur, dan Adil).</p>
+                    </div>
+                </div>
+                
+                <div class="materi-section">
+                    <h2>Demokrasi Pancasila</h2>
+                    
+                    <h3>Karakteristik Demokrasi Pancasila</h3>
+                    <div class="card warning">
+                        <ul>
+                            <li><strong>Berdasarkan Pancasila:</strong> Demokrasi yang dilaksanakan berdasarkan nilai-nilai Pancasila</li>
+                            <li><strong>Musyawarah untuk Mufakat:</strong> Pengambilan keputusan melalui musyawarah untuk mencapai mufakat</li>
+                            <li><strong>Kedaulatan Rakyat:</strong> Rakyat sebagai pemegang kedaulatan tertinggi</li>
+                            <li><strong>Keseimbangan Hak dan Kewajiban:</strong> Keseimbangan antara hak dan kewajiban warga negara</li>
+                            <li><strong>Kebebasan yang Bertanggung Jawab:</strong> Kebebasan yang tidak melanggar hak orang lain</li>
+                            <li><strong>Persatuan dan Kesatuan:</strong> Mengutamakan persatuan dan kesatuan bangsa</li>
+                            <li><strong>Keadilan Sosial:</strong> Mewujudkan keadilan sosial bagi seluruh rakyat Indonesia</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="quote">
+                        "Demokrasi Pancasila adalah demokrasi yang dijiwai dan diintegrasikan dengan sila-sila lainnya. Karena itu, pelaksanaannya harus sesuai dengan apa yang terkandung dalam Pembukaan UUD 1945." - Mohammad Hatta
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab HAM -->
+            <div class="tab-content" id="ham">
+                <div class="materi-section">
+                    <h2>Hak Asasi Manusia (HAM)</h2>
+                    <div class="definition">
+                        <p><strong>Definisi:</strong> Hak Asasi Manusia adalah hak yang melekat pada diri setiap manusia sejak lahir sebagai anugerah Tuhan Yang Maha Esa, yang tidak dapat diganggu gugat dan harus dihormati, dilindungi, dan dijamin oleh negara.</p>
+                    </div>
+                    
+                    <h3>Sifat-sifat HAM</h3>
+                    <div class="card">
+                        <ul>
+                            <li><strong>Universal:</strong> Berlaku untuk semua manusia tanpa membedakan ras, agama, suku, atau bangsa</li>
+                            <li><strong>Tidak Dapat Dicabut:</strong> Tidak dapat dihilangkan atau dipindahkan kepada orang lain</li>
+                            <li><strong>Tidak Dapat Dibagi:</strong> Semua hak asasi manusia sama pentingnya</li>
+                            <li><strong>Hakiki:</strong> Melekat pada diri manusia sejak lahir</li>
+                            <li><strong>Menyeluruh:</strong> Berlaku untuk semua aspek kehidupan manusia</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="materi-section">
+                    <h2>Sejarah Perkembangan HAM</h2>
+                    
+                    <h3>Dokumen-dokumen Penting HAM</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tahun</th>
+                                <th>Dokumen</th>
+                                <th>Isi Penting</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1215</strong></td>
+                                <td>Magna Charta (Inggris)</td>
+                                <td>Membatasi kekuasaan raja, mengakui hak-hak bangsawan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1679</strong></td>
+                                <td>Habeas Corpus Act (Inggris)</td>
+                                <td>Melindungi orang dari penangkapan sewenang-wenang</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1776</strong></td>
+                                <td>Declaration of Independence (AS)</td>
+                                <td>Mengakui hak hidup, kebebasan, dan mengejar kebahagiaan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1789</strong></td>
+                                <td>Deklarasi Hak Asasi Manusia dan Warga Negara (Prancis)</td>
+                                <td>Kebebasan, persamaan, dan persaudaraan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1948</strong></td>
+                                <td>Deklarasi Universal HAM (PBB)</td>
+                                <td>30 pasal tentang hak asasi manusia yang universal</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1966</strong></td>
+                                <td>Kovenan Internasional tentang Hak Sipil dan Politik</td>
+                                <td>Kewajiban negara menghormati hak sipil dan politik warga</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1966</strong></td>
+                                <td>Kovenan Internasional tentang Hak Ekonomi, Sosial, dan Budaya</td>
+                                <td>Kewajiban negara memenuhi hak ekonomi, sosial, dan budaya</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="materi-section">
+                    <h2>HAM dalam Konstitusi Indonesia</h2>
+                    
+                    <h3>Perkembangan Pengaturan HAM di Indonesia</h3>
+                    <ul>
+                        <li><strong>UUD 1945 (Sebelum Amandemen):</strong> Hanya memuat 7 pasal tentang HAM</li>
+                        <li><strong>Tap MPR No. XVII/MPR/1998:</strong> Piagam HAM Indonesia</li>
+                        <li><strong>UUD 1945 (Setelah Amandemen):</strong> Memuat 10 pasal tentang HAM (Pasal 28A-28J)</li>
+                        <li><strong>UU No. 39 Tahun 1999:</strong> Undang-undang tentang HAM</li>
+                        <li><strong>UU No. 26 Tahun 2000:</strong> Pengadilan HAM untuk pelanggaran HAM berat</li>
+                    </ul>
+                    
+                    <h3>Jenis-jenis Pelanggaran HAM</h3>
+                    <div class="card accent">
+                        <ul>
+                            <li><strong>Pelanggaran HAM Ringan:</strong> Tidak melibatkan kekerasan fisik (diskriminasi, penghinaan)</li>
+                            <li><strong>Pelanggaran HAM Berat:</strong>
+                                <ul>
+                                    <li><strong>Kejahatan Genosida:</strong> Pemusnahan seluruh atau sebagian kelompok bangsa</li>
+                                    <li><strong>Kejahatan terhadap Kemanusiaan:</strong> Serangan sistematis terhadap penduduk sipil</li>
+                                    <li><strong>Kejahatan Perang:</strong> Pelanggaran hukum perang dalam konflik bersenjata</li>
+                                    <li><strong>Kejahatan Agresi:</strong> Penggunaan kekuatan bersenjata oleh suatu negara</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="learning-tip">
+                        <i class="fas fa-lightbulb"></i>
+                        <div>
+                            <strong>Prinsip HAM:</strong> Hak asasi manusia bukanlah hak mutlak tanpa batas. Pelaksanaan HAM dibatasi oleh hak asasi orang lain, moral, agama, keamanan, dan ketertiban umum sesuai dengan Pasal 28J UUD 1945.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Kuis -->
+        <section id="kuis" class="section">
+            <h1>Latihan Soal PKN - 50 Soal</h1>
+            <p>Uji pemahaman Anda dengan mengerjakan 50 soal latihan PKN berikut. Pilihlah jawaban yang paling tepat!</p>
+            
+            <div class="card">
+                <h2>Petunjuk Pengerjaan:</h2>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Total soal: <span class="highlight">50 butir</span> pilihan ganda</li>
+                    <li>Waktu pengerjaan: <span class="highlight">90 menit</span></li>
+                    <li>Pilih satu jawaban yang paling tepat</li>
+                    <li>Nilai akan ditampilkan setelah menyelesaikan semua soal</li>
+                    <li>Gunakan tombol navigasi untuk berpindah soal</li>
+                    <li>Skor maksimal: <span class="highlight">100</span> (setiap soal bernilai 2 poin)</li>
+                </ul>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                
+                <div class="timer" id="timer">Sisa Waktu: 90:00</div>
+                
+                <button class="btn btn-large" id="start-quiz">Mulai Kuis</button>
+            </div>
+            
+            <div id="quiz-container" style="display: none;">
+                <div class="soal-container">
+                    <h3><span class="soal-nomor" id="soal-nomor">1</span> <span id="soal-text"></span></h3>
+                    <div id="pilihan-container"></div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn" id="prev-btn">Soal Sebelumnya</button>
+                    <div>
+                        <span id="soal-info"></span>
+                    </div>
+                    <button class="btn" id="next-btn">Soal Berikutnya</button>
+                </div>
+                
+                <button class="btn btn-success" id="submit-quiz" style="display: none; margin-top: 2rem;">Selesaikan Kuis</button>
+            </div>
+            
+            <div id="results-container" style="display: none;">
+                <div class="hasil-container">
+                    <div class="hasil-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h2>Hasil Kuis Anda</h2>
+                    <div class="score-display">Skor: <span id="final-score">0</span> dari 100</div>
+                    <p>Jawaban benar: <span id="correct-answers">0</span> dari <span id="total-questions">0</span> soal</p>
+                    
+                    <div class="card" style="text-align: left; margin-top: 2rem;">
+                        <h3>Analisis Hasil:</h3>
+                        <p id="result-message"></p>
+                        
+                        <h4>Rekomendasi Belajar:</h4>
+                        <p id="learning-recommendation"></p>
+                        
+                        <div style="margin-top: 1.5rem;">
+                            <button class="btn" id="review-answers">Tinjau Jawaban</button>
+                            <button class="btn btn-accent" id="restart-quiz">Ulangi Kuis</button>
+                            <button class="btn btn-success" id="continue-learning">Lanjut Belajar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="review-container" style="display: none; margin-top: 2rem;">
+                    <h3>Tinjauan Jawaban:</h3>
+                    <div id="review-list"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Glosarium -->
+        <section id="glosarium" class="section">
+            <h1>Glosarium Istilah PKN</h1>
+            <p>Berikut adalah daftar istilah-istilah penting dalam Pendidikan Kewarganegaraan beserta penjelasannya.</p>
+            
+            <div class="card">
+                <h2>Istilah-istilah Penting</h2>
+                
+                <div class="expandable">
+                    <div class="expandable-header">
+                        <span>A - C</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="expandable-content">
+                        <p><strong>Amandemen:</strong> Perubahan terhadap Undang-Undang Dasar atau konstitusi.</p>
+                        <p><strong>Asas Legalitas:</strong> Prinsip hukum yang menyatakan bahwa tidak ada perbuatan pidana tanpa undang-undang yang mengaturnya lebih dahulu.</p>
+                        <p><strong>BPUPKI:</strong> Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia, dibentuk 29 April 1945.</p>
+                        <p><strong>Check and Balances:</strong> Sistem saling mengawasi dan mengimbangi antar lembaga negara.</p>
+                        <p><strong>Constitution:</strong> Konstitusi atau Undang-Undang Dasar sebagai hukum tertinggi.</p>
+                    </div>
+                </div>
+                
+                <div class="expandable">
+                    <div class="expandable-header">
+                        <span>D - H</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="expandable-content">
+                        <p><strong>Demokrasi:</strong> Sistem pemerintahan di mana kedaulatan berada di tangan rakyat.</p>
+                        <p><strong>Desentralisasi:</strong> Penyerahan wewenang dari pemerintah pusat kepada daerah.</p>
+                        <p><strong>Due Process of Law:</strong> Proses hukum yang adil dan semestinya.</p>
+                        <p><strong>Grundnorm:</strong> Norma dasar atau norma tertinggi dalam suatu sistem hukum.</p>
+                        <p><strong>HAM (Hak Asasi Manusia):</strong> Hak yang melekat pada diri setiap manusia sejak lahir.</p>
+                        <p><strong>Habeas Corpus:</strong> Prinsip hukum yang melindungi orang dari penahanan sewenang-wenang.</p>
+                    </div>
+                </div>
+                
+                <div class="expandable">
+                    <div class="expandable-header">
+                        <span>I - M</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="expandable-content">
+                        <p><strong>Ideologi:</strong> Sistem nilai, gagasan, atau pandangan hidup yang menjadi pedoman.</p>
+                        <p><strong>Impeachment:</strong> Proses pemberhentian presiden atau pejabat tinggi karena pelanggaran.</p>
+                        <p><strong>Judicial Review:</strong> Pengujian undang-undang terhadap konstitusi.</p>
+                        <p><strong>Kedaulatan:</strong> Kekuasaan tertinggi dalam suatu negara.</p>
+                        <p><strong>Konstitusi:</strong> Hukum dasar suatu negara yang menjadi dasar semua peraturan.</p>
+                        <p><strong>Legislasi:</strong> Proses pembuatan undang-undang.</p>
+                        <p><strong>MPR (Majelis Permusyawaratan Rakyat):</strong> Lembaga tertinggi negara.</p>
+                    </div>
+                </div>
+                
+                <div class="expandable">
+                    <div class="expandable-header">
+                        <span>N - R</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="expandable-content">
+                        <p><strong>Negara Hukum (Rechtsstaat):</strong> Negara yang berdasar atas hukum, bukan kekuasaan.</p>
+                        <p><strong>Norma:</strong> Aturan atau pedoman yang mengatur perilaku manusia dalam masyarakat.</p>
+                        <p><strong>Otonomi Daerah:</strong> Hak dan wewenang daerah untuk mengatur rumah tangganya sendiri.</p>
+                        <p><strong>Pancasila:</strong> Dasar negara Indonesia yang terdiri dari lima sila.</p>
+                        <p><strong>Piagam Jakarta:</strong> Naskah awal pembukaan UUD 1945 yang disusun Panitia Sembilan.</p>
+                        <p><strong>PPKI:</strong> Panitia Persiapan Kemerdekaan Indonesia, dibentuk 7 Agustus 1945.</p>
+                        <p><strong>Reformasi:</strong> Perubahan ke arah perbaikan dalam berbagai bidang kehidupan.</p>
+                    </div>
+                </div>
+                
+                <div class="expandable">
+                    <div class="expandable-header">
+                        <span>S - Z</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="expandable-content">
+                        <p><strong>Separation of Power:</strong> Pembagian kekuasaan negara ke dalam legislatif, eksekutif, dan yudikatif.</p>
+                        <p><strong>Supremasi Hukum:</strong> Prinsip bahwa hukum menempati kedudukan tertinggi.</p>
+                        <p><strong>UUD 1945:</strong> Undang-Undang Dasar Negara Republik Indonesia Tahun 1945.</p>
+                        <p><strong>Veto:</strong> Hak untuk menolak atau membatalkan keputusan.</p>
+                        <p><strong>Warga Negara:</strong> Penduduk suatu negara berdasarkan keturunan, kelahiran, atau naturalisasi.</p>
+                    </div>
+                </div>
+                
+                <div class="quote" style="margin-top: 2rem;">
+                    "Pengetahuan tentang istilah-istilah hukum dan ketatanegaraan adalah langkah awal untuk memahami sistem politik dan hukum suatu negara." - Prof. Dr. Jimly Asshiddiqie
+                </div>
+            </div>
+        </section>
+        
+        <!-- Tentang -->
+        <section id="tentang" class="section">
+            <h1>Tentang Website Belajar PKN Interaktif</h1>
+            
+            <div class="card">
+                <h2>Visi dan Misi</h2>
+                <p><strong>Visi:</strong> Menjadi platform pembelajaran PKN terdepan yang membuat pendidikan kewarganegaraan menjadi menyenangkan, mudah dipahami, dan aplikatif.</p>
+                <p><strong>Misi:</strong></p>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Menyediakan materi PKN yang lengkap, akurat, dan terupdate</li>
+                    <li>Menyajikan konten pembelajaran dengan pendekatan interaktif dan visual</li>
+                    <li>Menyediakan sarana latihan soal yang variatif dan berkualitas</li>
+                    <li>Membantu siswa memahami konsep-konsep penting PKN dengan mudah</li>
+                    <li>Mendorong terwujudnya warga negara yang cerdas dan bertanggung jawab</li>
+                </ul>
+                
+                <h3>Fitur Utama Platform:</h3>
+                <div class="materi-grid">
+                    <div class="materi-card">
+                        <h3><i class="fas fa-book"></i> Materi Super Lengkap</h3>
+                        <p>7 topik utama PKN dengan pembahasan mendalam, contoh kasus, dan analisis.</p>
+                    </div>
+                    <div class="materi-card">
+                        <h3><i class="fas fa-question"></i> 50 Soal Latihan</h3>
+                        <p>Bank soal dengan berbagai tingkat kesulitan dan sistem penilaian otomatis.</p>
+                    </div>
+                    <div class="materi-card">
+                        <h3><i class="fas fa-search"></i> Glosarium Istilah</h3>
+                        <p>Kamus istilah PKN lengkap untuk memahami terminologi hukum dan ketatanegaraan.</p>
+                    </div>
+                </div>
+                
+                <div class="learning-tip">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div>
+                        <strong>Untuk Siswa dan Guru:</strong> Platform ini cocok digunakan baik oleh siswa untuk belajar mandiri maupun oleh guru sebagai bahan ajar tambahan. Semua konten disusun sesuai dengan kurikulum Pendidikan Kewarganegaraan.
+                    </div>
+                </div>
+                
+                <h3>Tim Pengembang:</h3>
+                <p>Website ini dikembangkan oleh tim pendidikan yang berdedikasi untuk meningkatkan kualitas pembelajaran PKN di Indonesia. Kami terbuka untuk masukan dan saran perbaikan.</p>
+                
+                <h3>Kontak:</h3>
+                <p>Email: info@belajarpkninteraktif.id</p>
+                <p>Website: www.belajarpkninteraktif.id</p>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Belajar PKN Interaktif. Semua Hak Dilindungi.</p>
+        <p>Platform Pembelajaran Pendidikan Kewarganegaraan Terlengkap</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">Disusun berdasarkan Kurikulum Pendidikan Kewarganegaraan dan referensi terpercaya</p>
+    </footer>
+
+    <script>
+        // Data soal (50 soal lengkap)
+        const soalData = [
+            // Soal 1-10: Pancasila
+            {
+                id: 1,
+                soal: "Rumusan Pancasila tercantum dalam pembukaan UUD NRI Tahun 1945 yang terdapat dalam alinea ...",
+                pilihan: ["Satu", "Dua", "Tiga", "Empat", "Lima"],
+                jawaban: 3,
+                pembahasan: "Rumusan Pancasila tercantum dalam alinea keempat Pembukaan UUD 1945 tepat setelah kalimat '... maka disusunlah Kemerdekaan Kebangsaan Indonesia itu dalam suatu Undang-Undang Dasar Negara Indonesia...'"
+            },
+            {
+                id: 2,
+                soal: "Tokoh yang pertama kali mengemukakan istilah 'Pancasila' sebagai dasar negara adalah ...",
+                pilihan: ["Mr. Muhammad Yamin", "Prof. Dr. Soepomo", "Ir. Soekarno", "Drs. Moh. Hatta", "K.H. Wahid Hasyim"],
+                jawaban: 2,
+                pembahasan: "Ir. Soekarno adalah tokoh yang pertama kali mengemukakan istilah 'Pancasila' dalam pidatonya pada tanggal 1 Juni 1945 dalam sidang BPUPKI."
+            },
+            {
+                id: 3,
+                soal: "Perubahan sila pertama Pancasila dari 'Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya' menjadi 'Ketuhanan Yang Maha Esa' dilakukan pada tanggal ...",
+                pilihan: ["17 Agustus 1945", "18 Agustus 1945", "22 Juni 1945", "1 Juni 1945", "29 Mei 1945"],
+                jawaban: 1,
+                pembahasan: "Perubahan sila pertama dilakukan pada tanggal 18 Agustus 1945 dalam sidang PPKI atas usul dari Mohammad Hatta setelah berkonsultasi dengan tokoh-tokoh Islam."
+            },
+            {
+                id: 4,
+                soal: "BPUPKI berdiri pada tanggal 29 April 1945 diketuai oleh ...",
+                pilihan: ["Ir. Soekarno", "Dr. Radjiman Wedyodiningrat", "Ichibangase Yosio", "Mr. Muhammad Yamin", "Drs. Moh. Hatta"],
+                jawaban: 1,
+                pembahasan: "BPUPKI diketuai oleh Dr. Radjiman Wedyodiningrat dengan wakil ketua Ichibangase Yosio (Jepang) dan R.P. Soeroso."
+            },
+            {
+                id: 5,
+                soal: "Sidang pertama BPUPKI berlangsung tanggal 29 Mei - 1 Juni 1945 membahas tentang ...",
+                pilihan: ["Rancangan UUD", "Dasar negara", "Bentuk negara", "Bendera negara", "Lagu kebangsaan"],
+                jawaban: 1,
+                pembahasan: "Sidang pertama BPUPKI (29 Mei - 1 Juni 1945) membahas tentang dasar negara Indonesia merdeka."
+            },
+            {
+                id: 6,
+                soal: "Piagam Jakarta (Jakarta Charter) disusun oleh Panitia Sembilan pada tanggal ...",
+                pilihan: ["22 Juni 1945", "1 Juni 1945", "29 Mei 1945", "18 Agustus 1945", "17 Agustus 1945"],
+                jawaban: 0,
+                pembahasan: "Piagam Jakarta disusun oleh Panitia Sembilan pada tanggal 22 Juni 1945 yang berisi rumusan dasar negara dengan sila pertama: 'Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya'."
+            },
+            {
+                id: 7,
+                soal: "Makna sila pertama Pancasila 'Ketuhanan Yang Maha Esa' mengandung pengertian bahwa negara ...",
+                pilihan: [
+                    "Menganut satu agama tertentu",
+                    "Menjamin kebebasan beragama dan beribadah",
+                    "Tidak mengakui keberadaan agama",
+                    "Menganut atheisme",
+                    "Menganut semua agama"
+                ],
+                jawaban: 1,
+                pembahasan: "Makna sila pertama adalah negara menjamin kebebasan setiap penduduk untuk memeluk agama dan beribadah menurut agamanya masing-masing, seperti tercantum dalam Pasal 29 UUD 1945."
+            },
+            {
+                id: 8,
+                soal: "Implementasi sila kedua 'Kemanusiaan yang Adil dan Beradab' dalam kehidupan bermasyarakat adalah ...",
+                pilihan: [
+                    "Menghormati kebebasan beragama",
+                    "Mengutamakan kepentingan pribadi",
+                    "Menghargai harkat dan martabat manusia",
+                    "Mengutamakan kesukuan",
+                    "Mengabaikan hak orang lain"
+                ],
+                jawaban: 2,
+                pembahasan: "Implementasi sila kedua adalah menghargai harkat dan martabat manusia, tidak melakukan diskriminasi, dan mengakui persamaan derajat antar manusia."
+            },
+            {
+                id: 9,
+                soal: "Contoh penerapan sila ketiga 'Persatuan Indonesia' dalam kehidupan sehari-hari adalah ...",
+                pilihan: [
+                    "Mengutamakan kepentingan daerah",
+                    "Mengembangkan budaya asing",
+                    "Mencintai dan menggunakan produk dalam negeri",
+                    "Mengabaikan perbedaan suku",
+                    "Hanya bergaul dengan satu etnis"
+                ],
+                jawaban: 2,
+                pembahasan: "Mencintai dan menggunakan produk dalam negeri merupakan wujud dari cinta tanah air dan mendukung persatuan Indonesia."
+            },
+            {
+                id: 10,
+                soal: "Musyawarah untuk mufakat merupakan pengamalan nilai Pancasila sila ke ...",
+                pilihan: ["Pertama", "Kedua", "Ketiga", "Keempat", "Kelima"],
+                jawaban: 3,
+                pembahasan: "Musyawarah untuk mufakat merupakan pengamalan nilai Pancasila sila keempat 'Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan'."
+            },
+
+            // Soal 11-20: Sistem Hukum
+            {
+                id: 11,
+                soal: "Prinsip negara hukum di Indonesia ditegaskan dalam UUD 1945 Pasal ...",
+                pilihan: ["Pasal 1 ayat (1)", "Pasal 1 ayat (2)", "Pasal 1 ayat (3)", "Pasal 2 ayat (1)", "Pasal 3 ayat (1)"],
+                jawaban: 2,
+                pembahasan: "Pasal 1 ayat (3) UUD 1945 menyatakan: 'Negara Indonesia adalah negara hukum'."
+            },
+            {
+                id: 12,
+                soal: "Hierarki peraturan perundang-undangan di Indonesia menurut UU No. 12 Tahun 2011 yang diubah dengan UU No. 13 Tahun 2022 menempatkan UUD 1945 pada urutan ...",
+                pilihan: ["Pertama", "Kedua", "Ketiga", "Keempat", "Kelima"],
+                jawaban: 0,
+                pembahasan: "Menurut Pasal 7 UU No. 12 Tahun 2011 jo. UU No. 13 Tahun 2022, hierarki peraturan perundang-undangan menempatkan UUD 1945 pada urutan pertama sebagai hukum tertinggi."
+            },
+            {
+                id: 13,
+                soal: "Hukum yang mengatur hubungan antara negara dengan warga negara disebut hukum ...",
+                pilihan: ["Privat", "Perdata", "Publik", "Dagang", "Adat"],
+                jawaban: 2,
+                pembahasan: "Hukum publik adalah hukum yang mengatur hubungan antara negara dengan warga negara, contohnya: hukum pidana, hukum tata negara, hukum administrasi negara."
+            },
+            {
+                id: 14,
+                soal: "Asas hukum yang menyatakan 'setiap orang dianggap tidak bersalah sampai dibuktikan kesalahannya' disebut asas ...",
+                pilihan: ["Legalitas", "Praduga tidak bersalah", "Equality before the law", "Ne bis in idem", "Audi et alteram partem"],
+                jawaban: 1,
+                pembahasan: "Asas praduga tidak bersalah (presumption of innocence) adalah asas hukum yang menyatakan setiap orang dianggap tidak bersalah sampai pengadilan menjatuhkan putusan yang menyatakan kesalahannya."
+            },
+            {
+                id: 15,
+                soal: "Lembaga peradilan tertinggi di Indonesia adalah ...",
+                pilihan: ["Mahkamah Konstitusi", "Mahkamah Agung", "Komisi Yudisial", "Pengadilan Tinggi", "Pengadilan Negeri"],
+                jawaban: 1,
+                pembahasan: "Mahkamah Agung adalah lembaga peradilan tertinggi di Indonesia sebagaimana diatur dalam Pasal 24A UUD 1945."
+            },
+            {
+                id: 16,
+                soal: "Lembaga yang berwenang menguji undang-undang terhadap UUD 1945 adalah ...",
+                pilihan: ["Mahkamah Agung", "Mahkamah Konstitusi", "Komisi Yudisial", "Dewan Perwakilan Rakyat", "Presiden"],
+                jawaban: 1,
+                pembahasan: "Mahkamah Konstitusi berwenang menguji undang-undang terhadap UUD 1945 sebagaimana diatur dalam Pasal 24C UUD 1945."
+            },
+            {
+                id: 17,
+                soal: "Sanksi bagi pelaku pencurian menurut KUHP maksimal ...",
+                pilihan: ["1 tahun penjara", "3 tahun penjara", "5 tahun penjara", "10 tahun penjara", "15 tahun penjara"],
+                jawaban: 2,
+                pembahasan: "Menurut Pasal 362 KUHP, pelaku pencurian diancam pidana penjara paling lama 5 tahun atau pidana denda paling banyak sembilan ratus rupiah."
+            },
+            {
+                id: 18,
+                soal: "Contoh pelanggaran hukum yang mendapatkan sanksi berupa kurungan adalah ...",
+                pilihan: ["Pembunuhan", "Pencurian", "Perampokan", "Tawuran", "Korupsi"],
+                jawaban: 3,
+                pembahasan: "Tawuran biasanya mendapatkan sanksi kurungan karena termasuk pelanggaran ringan dibanding kejahatan seperti pembunuhan atau perampokan."
+            },
+            {
+                id: 19,
+                soal: "Prinsip 'di mana ada masyarakat, di situ ada hukum' dikenal dengan istilah Latin ...",
+                pilihan: ["Ubi societas ibi ius", "Audi et alteram partem", "Nullum delictum nulla poena sine praevia lege poenali", "In dubio pro reo", "Dura lex sed lex"],
+                jawaban: 0,
+                pembahasan: "'Ubi societas ibi ius' adalah istilah Latin yang berarti 'di mana ada masyarakat, di situ ada hukum'."
+            },
+            {
+                id: 20,
+                soal: "Hukuman dengan jarak antara 5 tahun hingga 20 tahun dan/atau hukuman seumur hidup dan/atau hukuman mati disebut ...",
+                pilihan: ["Kurungan", "Denda", "Tutupan", "Penjara", "Sanksi sosial"],
+                jawaban: 3,
+                pembahasan: "Penjara adalah hukuman yang dijatuhkan kepada terpidana dengan jangka waktu tertentu (5-20 tahun), seumur hidup, atau bahkan hukuman mati untuk kejahatan berat."
+            },
+
+            // Soal 21-30: Norma Sosial
+            {
+                id: 21,
+                soal: "Norma yang bersumber dari hati nurani manusia adalah norma ...",
+                pilihan: ["Agama", "Kesusilaan", "Kesopanan", "Hukum", "Adat"],
+                jawaban: 1,
+                pembahasan: "Norma kesusilaan bersumber dari hati nurani manusia tentang baik dan buruknya suatu perbuatan."
+            },
+            {
+                id: 22,
+                soal: "Norma yang berhubungan dengan tata pergaulan antar warga di masyarakat adalah norma ...",
+                pilihan: ["Agama", "Kesusilaan", "Kesopanan", "Hukum", "Adat"],
+                jawaban: 2,
+                pembahasan: "Norma kesopanan adalah norma yang berhubungan dengan tata cara pergaulan antar warga masyarakat."
+            },
+            {
+                id: 23,
+                soal: "Norma yang sanksinya berupa rasa penyesalan adalah norma ...",
+                pilihan: ["Agama", "Kesusilaan", "Kesopanan", "Hukum", "Adat"],
+                jawaban: 1,
+                pembahasan: "Norma kesusilaan memiliki sanksi berupa rasa penyesalan dan dikucilkan dari pergaulan."
+            },
+            {
+                id: 24,
+                soal: "Berikut ini yang bukan merupakan ciri-ciri norma hukum adalah ...",
+                pilihan: [
+                    "Bersifat memaksa",
+                    "Dibuat oleh lembaga berwenang",
+                    "Sanksinya tegas",
+                    "Berdasarkan hati nurani",
+                    "Ditulis secara formal"
+                ],
+                jawaban: 3,
+                pembahasan: "Norma hukum tidak berdasarkan hati nurani, tetapi berdasarkan peraturan perundang-undangan yang dibuat oleh lembaga berwenang."
+            },
+            {
+                id: 25,
+                soal: "Menurut Hans Kelsen, norma tertinggi dalam suatu sistem hukum disebut ...",
+                pilihan: ["Norma konstitusi", "Norma undang-undang", "Grundnorm", "Norma peraturan pelaksana", "Norma individual"],
+                jawaban: 2,
+                pembahasan: "Menurut Hans Kelsen, Grundnorm (norma dasar) adalah norma tertinggi dalam suatu sistem hukum yang menjadi dasar bagi norma-norma di bawahnya."
+            },
+
+            // Soal 26-35: Hak & Kewajiban
+            {
+                id: 26,
+                soal: "Hak setiap warga negara untuk mendapatkan pendidikan dijamin dalam UUD 1945 Pasal ...",
+                pilihan: ["Pasal 27", "Pasal 28", "Pasal 29", "Pasal 31", "Pasal 33"],
+                jawaban: 3,
+                pembahasan: "Pasal 31 UUD 1945 ayat (1) menyatakan: 'Setiap warga negara berhak mendapat pendidikan'."
+            },
+            {
+                id: 27,
+                soal: "Kewajiban warga negara untuk membayar pajak diatur dalam ...",
+                pilihan: [
+                    "Pasal 27 UUD 1945",
+                    "Pasal 30 UUD 1945",
+                    "Pasal 33 UUD 1945",
+                    "UU No. 28 Tahun 2007",
+                    "UU No. 39 Tahun 1999"
+                ],
+                jawaban: 3,
+                pembahasan: "Kewajiban membayar pajak diatur dalam UU No. 28 Tahun 2007 tentang Ketentuan Umum dan Tata Cara Perpajakan."
+            },
+            {
+                id: 28,
+                soal: "Hak warga negara untuk bekerja dan penghidupan yang layak diatur dalam UUD 1945 Pasal ...",
+                pilihan: ["Pasal 27 ayat (1)", "Pasal 27 ayat (2)", "Pasal 28", "Pasal 29", "Pasal 31"],
+                jawaban: 1,
+                pembahasan: "Pasal 27 ayat (2) UUD 1945 menyatakan: 'Tiap-tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan'."
+            },
+            {
+                id: 29,
+                soal: "Kewajiban warga negara untuk ikut serta dalam usaha pertahanan dan keamanan negara diatur dalam UUD 1945 Pasal ...",
+                pilihan: ["Pasal 27", "Pasal 28", "Pasal 29", "Pasal 30", "Pasal 31"],
+                jawaban: 3,
+                pembahasan: "Pasal 30 UUD 1945 ayat (1) menyatakan: 'Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara'."
+            },
+            {
+                id: 30,
+                soal: "Hak untuk hidup dan mempertahankan kehidupan dijamin dalam UUD 1945 Pasal ...",
+                pilihan: ["Pasal 28A", "Pasal 28B", "Pasal 28C", "Pasal 28D", "Pasal 28E"],
+                jawaban: 0,
+                pembahasan: "Pasal 28A UUD 1945 menyatakan: 'Setiap orang berhak untuk hidup serta berhak mempertahankan hidup dan kehidupannya'."
+            },
+
+            // Soal 36-45: Lembaga Negara & Demokrasi
+            {
+                id: 36,
+                soal: "Lembaga negara yang berwenang mengubah dan menetapkan UUD adalah ...",
+                pilihan: ["DPR", "MPR", "Presiden", "Mahkamah Konstitusi", "Mahkamah Agung"],
+                jawaban: 1,
+                pembahasan: "MPR (Majelis Permusyawaratan Rakyat) adalah lembaga negara yang berwenang mengubah dan menetapkan UUD sebagaimana diatur dalam Pasal 3 UUD 1945."
+            },
+            {
+                id: 37,
+                soal: "Lembaga yang memegang kekuasaan pemerintahan menurut UUD 1945 adalah ...",
+                pilihan: ["DPR", "MPR", "Presiden", "Mahkamah Agung", "Badan Pemeriksa Keuangan"],
+                jawaban: 2,
+                pembahasan: "Presiden memegang kekuasaan pemerintahan menurut UUD 1945 sebagaimana diatur dalam Pasal 4 ayat (1)."
+            },
+            {
+                id: 38,
+                soal: "Lembaga yang bertugas memeriksa pengelolaan keuangan negara adalah ...",
+                pilihan: ["DPR", "MPR", "BPK", "KY", "MK"],
+                jawaban: 2,
+                pembahasan: "BPK (Badan Pemeriksa Keuangan) adalah lembaga negara yang bertugas memeriksa pengelolaan keuangan negara sebagaimana diatur dalam Pasal 23E UUD 1945."
+            },
+            {
+                id: 39,
+                soal: "Demokrasi yang diterapkan di Indonesia adalah demokrasi ...",
+                pilihan: ["Liberal", "Terpimpin", "Pancasila", "Sosialis", "Parlementer"],
+                jawaban: 2,
+                pembahasan: "Indonesia menerapkan demokrasi Pancasila, yaitu demokrasi yang berdasarkan nilai-nilai Pancasila."
+            },
+            {
+                id: 40,
+                soal: "Asas pemilu di Indonesia adalah LUBER JURDIL yang artinya ...",
+                pilihan: [
+                    "Langsung, Umum, Bebas, Rahasia, Jujur, dan Adil",
+                    "Langsung, Umum, Bebas, Rahasia, Jujur, dan Demokratis",
+                    "Langsung, Umum, Bebas, Rahasia, Jujur, dan Legal",
+                    "Langsung, Umum, Bebas, Rahasia, Jujur, dan Legitimasi",
+                    "Langsung, Umum, Bebas, Rahasia, Jujur, dan Lega"
+                ],
+                jawaban: 0,
+                pembahasan: "LUBER JURDIL adalah singkatan dari Langsung, Umum, Bebas, Rahasia, Jujur, dan Adil."
+            },
+            {
+                id: 41,
+                soal: "Periode demokrasi terpimpin di Indonesia berlangsung pada tahun ...",
+                pilihan: ["1945-1950", "1950-1959", "1959-1965", "1966-1998", "1998-sekarang"],
+                jawaban: 2,
+                pembahasan: "Demokrasi terpimpin berlangsung pada periode 1959-1965, dimulai dengan dikeluarkannya Dekrit Presiden 5 Juli 1959."
+            },
+            {
+                id: 42,
+                soal: "Pemilu pertama di Indonesia dilaksanakan pada tahun ...",
+                pilihan: ["1945", "1955", "1971", "1999", "2004"],
+                jawaban: 1,
+                pembahasan: "Pemilu pertama di Indonesia dilaksanakan pada tahun 1955 untuk memilih anggota DPR dan Konstituante."
+            },
+
+            // Soal 43-50: HAM dan Kasus
+            {
+                id: 43,
+                soal: "Deklarasi Universal Hak Asasi Manusia (DUHAM) disahkan oleh PBB pada tahun ...",
+                pilihan: ["1945", "1948", "1966", "1998", "2000"],
+                jawaban: 1,
+                pembahasan: "Deklarasi Universal Hak Asasi Manusia disahkan oleh Majelis Umum PBB pada tanggal 10 Desember 1948."
+            },
+            {
+                id: 44,
+                soal: "Lembaga negara yang bertugas melindungi dan menegakkan HAM di Indonesia adalah ...",
+                pilihan: ["DPR", "MPR", "Komnas HAM", "Mahkamah Agung", "Kejaksaan Agung"],
+                jawaban: 2,
+                pembahasan: "Komnas HAM (Komisi Nasional Hak Asasi Manusia) adalah lembaga negara independen yang bertugas melindungi dan menegakkan HAM di Indonesia."
+            },
+            {
+                id: 45,
+                soal: "Pelanggaran HAM berat seperti genosida diadili oleh ...",
+                pilihan: ["Pengadilan Negeri", "Pengadilan Tinggi", "Mahkamah Agung", "Pengadilan HAM", "Mahkamah Konstitusi"],
+                jawaban: 3,
+                pembahasan: "Pelanggaran HAM berat seperti genosida dan kejahatan terhadap kemanusiaan diadili oleh Pengadilan HAM sesuai UU No. 26 Tahun 2000."
+            },
+            {
+                id: 46,
+                soal: "Setelah melalui proses persidangan panjang, akhirnya Terdakwa Ferdy Sambo divonis bersalah melakukan pembunuhan berencana. Kasus tersebut merupakan contoh pelanggaran hukum berupa ...",
+                pilihan: ["Pencurian", "Penggelapan", "Perampokan", "Pembunuhan", "Pembegalan"],
+                jawaban: 3,
+                pembahasan: "Ferdy Sambo divonis bersalah melakukan pembunuhan berencana terhadap Brigadir J, yang merupakan pelanggaran hukum pidana berupa pembunuhan."
+            },
+            {
+                id: 47,
+                soal: "Kawanan maling membobol salah satu toko kelontong di Medan dan mengambil uang sebesar Rp 58 juta. Kasus tersebut merupakan contoh pelanggaran hukum berupa ...",
+                pilihan: ["Pencurian", "Penggelapan", "Perampokan", "Pembunuhan", "Pembegalan"],
+                jawaban: 0,
+                pembahasan: "Membobol toko dan mengambil uang tanpa izin merupakan tindak pidana pencurian."
+            },
+            {
+                id: 48,
+                soal: "Contoh perilaku taat hukum di bidang pendidikan adalah ...",
+                pilihan: [
+                    "Tidak menyontek saat ujian",
+                    "Membuang sampah pada tempatnya",
+                    "Melaksanakan ibadah sesuai agama",
+                    "Mengenakan helm saat berkendara",
+                    "Tidak melakukan perbuatan kriminal"
+                ],
+                jawaban: 0,
+                pembahasan: "Tidak menyontek saat ujian merupakan contoh perilaku taat hukum di bidang pendidikan karena menyontek adalah bentuk pelanggaran terhadap aturan akademik."
+            },
+            {
+                id: 49,
+                soal: "Contoh perilaku taat hukum di bidang lalu lintas adalah ...",
+                pilihan: [
+                    "Tidak menyontek saat ujian",
+                    "Membuang sampah pada tempatnya",
+                    "Melaksanakan ibadah sesuai agama",
+                    "Mengenakan helm saat berkendara",
+                    "Tidak melakukan perbuatan kriminal"
+                ],
+                jawaban: 3,
+                pembahasan: "Mengenakan helm saat berkendara merupakan contoh perilaku taat hukum di bidang lalu lintas karena merupakan kewajiban yang diatur dalam Undang-Undang Lalu Lintas."
+            },
+            {
+                id: 50,
+                soal: "Kesadaran hukum dalam masyarakat dapat diwujudkan melalui perilaku ...",
+                pilihan: [
+                    "Mengabaikan peraturan yang dianggap tidak penting",
+                    "Mentaati peraturan hanya jika diawasi",
+                    "Menjalankan aturan hukum dengan kesadaran tanpa paksaan",
+                    "Mengikuti hukum karena takut dihukum",
+                    "Membiarkan orang lain melanggar hukum"
+                ],
+                jawaban: 2,
+                pembahasan: "Kesadaran hukum yang sesungguhnya terwujud ketika seseorang menjalankan aturan hukum dengan kesadaran diri tanpa adanya paksaan dari luar."
+            }
+        ];
+
+        // Variabel global
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(soalData.length).fill(null);
+        let quizStarted = false;
+        let timeLeft = 90 * 60; // 90 menit dalam detik
+        let timerInterval;
+        let score = 0;
+        
+        // DOM Elements
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.section');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const expandableHeaders = document.querySelectorAll('.expandable-header');
+        const startQuizBtn = document.getElementById('start-quiz');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const reviewContainer = document.getElementById('review-container');
+        const soalNomorEl = document.getElementById('soal-nomor');
+        const soalTextEl = document.getElementById('soal-text');
+        const pilihanContainer = document.getElementById('pilihan-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitQuizBtn = document.getElementById('submit-quiz');
+        const soalInfoEl = document.getElementById('soal-info');
+        const progressEl = document.getElementById('progress');
+        const timerEl = document.getElementById('timer');
+        const finalScoreEl = document.getElementById('final-score');
+        const correctAnswersEl = document.getElementById('correct-answers');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const resultMessageEl = document.getElementById('result-message');
+        const learningRecommendationEl = document.getElementById('learning-recommendation');
+        const reviewAnswersBtn = document.getElementById('review-answers');
+        const restartQuizBtn = document.getElementById('restart-quiz');
+        const continueLearningBtn = document.getElementById('continue-learning');
+        const reviewListEl = document.getElementById('review-list');
+        const startLearningBtn = document.querySelector('.start-learning');
+        
+        // Navigation antara bagian
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('data-target');
+                
+                // Update active nav link
+                navLinks.forEach(nav => nav.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Tampilkan section yang sesuai
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === targetId) {
+                        section.classList.add('active');
+                    }
+                });
+                
+                // Scroll ke atas
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+        
+        // Tab materi
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Tampilkan konten tab yang sesuai
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === tabId) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+        
+        // Expandable sections
+        expandableHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const expandable = header.parentElement;
+                expandable.classList.toggle('active');
+            });
+        });
+        
+        // Tombol mulai belajar di beranda
+        startLearningBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelector('[data-target="materi"]').click();
+        });
+        
+        // Fungsi untuk memulai kuis
+        startQuizBtn.addEventListener('click', () => {
+            quizStarted = true;
+            startQuizBtn.style.display = 'none';
+            quizContainer.style.display = 'block';
+            
+            // Reset jawaban pengguna
+            userAnswers.fill(null);
+            currentQuestionIndex = 0;
+            score = 0;
+            
+            // Mulai timer
+            startTimer();
+            
+            // Tampilkan soal pertama
+            loadQuestion(currentQuestionIndex);
+            updateNavigation();
+            updateProgress();
+        });
+        
+        // Fungsi untuk memulai timer
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 90 * 60; // Reset ke 90 menit
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                timerEl.textContent = `Sisa Waktu: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // Ubah warna timer jika waktu hampir habis
+                if (timeLeft <= 600) { // 10 menit terakhir
+                    timerEl.style.backgroundColor = 'var(--warning)';
+                }
+                
+                if (timeLeft <= 300) { // 5 menit terakhir
+                    timerEl.style.backgroundColor = 'var(--accent)';
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+        
+        // Fungsi untuk memuat soal
+        function loadQuestion(index) {
+            const question = soalData[index];
+            
+            soalNomorEl.textContent = index + 1;
+            soalTextEl.textContent = question.soal;
+            
+            // Kosongkan kontainer pilihan
+            pilihanContainer.innerHTML = '';
+            
+            // Buat elemen untuk setiap pilihan
+            question.pilihan.forEach((pilihan, pilihanIndex) => {
+                const pilihanEl = document.createElement('div');
+                pilihanEl.className = 'pilihan';
+                
+                // Tandai jika ini adalah jawaban yang dipilih sebelumnya
+                if (userAnswers[index] === pilihanIndex) {
+                    pilihanEl.classList.add('selected');
+                }
+                
+                pilihanEl.innerHTML = `
+                    <span style="font-weight: bold; margin-right: 10px;">${String.fromCharCode(65 + pilihanIndex)}.</span>
+                    ${pilihan}
+                `;
+                
+                pilihanEl.addEventListener('click', () => {
+                    // Hapus seleksi dari semua pilihan
+                    document.querySelectorAll('.pilihan').forEach(p => {
+                        p.classList.remove('selected');
+                    });
+                    
+                    // Tandai pilihan yang dipilih
+                    pilihanEl.classList.add('selected');
+                    
+                    // Simpan jawaban pengguna
+                    userAnswers[index] = pilihanIndex;
+                    
+                    // Perbarui navigasi
+                    updateNavigation();
+                });
+                
+                pilihanContainer.appendChild(pilihanEl);
+            });
+            
+            // Perbarui informasi soal
+            soalInfoEl.textContent = `Soal ${index + 1} dari ${soalData.length}`;
+        }
+        
+        // Fungsi untuk memperbarui navigasi
+        function updateNavigation() {
+            // Perbarui status tombol navigasi
+            prevBtn.disabled = currentQuestionIndex === 0;
+            nextBtn.disabled = currentQuestionIndex === soalData.length - 1;
+            
+            // Tampilkan tombol selesaikan jika semua soal telah dijawab
+            const allAnswered = userAnswers.every(answer => answer !== null);
+            submitQuizBtn.style.display = allAnswered ? 'block' : 'none';
+            
+            // Perbarui progres
+            updateProgress();
+        }
+        
+        // Fungsi untuk memperbarui progress bar
+        function updateProgress() {
+            const answeredCount = userAnswers.filter(answer => answer !== null).length;
+            const progressPercentage = (answeredCount / soalData.length) * 100;
+            progressEl.style.width = `${progressPercentage}%`;
+        }
+        
+        // Navigasi soal
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+                updateNavigation();
+            }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < soalData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+                updateNavigation();
+            }
+        });
+        
+        // Selesaikan kuis
+        submitQuizBtn.addEventListener('click', finishQuiz);
+        
+        // Fungsi untuk menyelesaikan kuis
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            
+            // Hitung skor
+            score = 0;
+            soalData.forEach((question, index) => {
+                if (userAnswers[index] === question.jawaban) {
+                    score++;
+                }
+            });
+            
+            // Hitung nilai (dari 0-100)
+            const nilai = Math.round((score / soalData.length) * 100);
+            
+            // Tampilkan hasil
+            quizContainer.style.display = 'none';
+            resultsContainer.style.display = 'block';
+            
+            finalScoreEl.textContent = nilai;
+            correctAnswersEl.textContent = score;
+            totalQuestionsEl.textContent = soalData.length;
+            
+            // Tampilkan pesan hasil
+            let message = '';
+            let recommendation = '';
+            
+            if (nilai >= 90) {
+                message = "Sangat Luar Biasa! Anda menguasai materi PKN dengan sangat baik. Pertahankan prestasi ini!";
+                recommendation = "Anda dapat melanjutkan ke materi yang lebih mendalam atau membantu teman-teman yang kesulitan memahami PKN.";
+            } else if (nilai >= 80) {
+                message = "Baik Sekali! Anda telah memahami materi PKN dengan sangat baik. Tingkatkan lagi pemahaman Anda!";
+                recommendation = "Perdalam pemahaman Anda pada topik yang masih lemah dengan membaca ulang materi dan mengerjakan latihan soal tambahan.";
+            } else if (nilai >= 70) {
+                message = "Baik! Anda memiliki pemahaman yang cukup baik tentang PKN. Teruslah berlatih!";
+                recommendation = "Fokus pada topik yang masih kurang dikuasai, terutama bagian yang sering muncul dalam soal.";
+            } else if (nilai >= 60) {
+                message = "Cukup! Anda perlu lebih banyak belajar dan berlatih soal untuk meningkatkan pemahaman.";
+                recommendation = "Pelajari kembali materi dasar PKN, terutama Pancasila dan sistem hukum. Gunakan glosarium untuk memahami istilah-istilah penting.";
+            } else {
+                message = "Perlu Perbaikan! Anda disarankan untuk mempelajari kembali materi PKN dengan lebih serius.";
+                recommendation = "Mulai dari materi dasar Pancasila, baca dengan teliti setiap bagian, dan kerjakan latihan soal secara bertahap.";
+            }
+            
+            resultMessageEl.textContent = message;
+            learningRecommendationEl.textContent = recommendation;
+            
+            // Scroll ke hasil
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Tinjau jawaban
+        reviewAnswersBtn.addEventListener('click', () => {
+            reviewContainer.style.display = 'block';
+            reviewListEl.innerHTML = '';
+            
+            soalData.forEach((question, index) => {
+                const reviewItem = document.createElement('div');
+                reviewItem.className = 'soal-container';
+                
+                const userAnswerIndex = userAnswers[index];
+                const isCorrect = userAnswerIndex === question.jawaban;
+                
+                reviewItem.innerHTML = `
+                    <h3><span class="soal-nomor">${index + 1}</span> ${question.soal}</h3>
+                    <p><strong>Jawaban Anda:</strong> ${userAnswerIndex !== null ? question.pilihan[userAnswerIndex] : 'Tidak dijawab'}</p>
+                    <p class="jawaban-benar"><strong>Jawaban Benar:</strong> ${question.pilihan[question.jawaban]}</p>
+                    <p><strong>Pembahasan:</strong> ${question.pembahasan}</p>
+                    <div style="margin-top: 10px; padding: 8px; background-color: ${isCorrect ? '#d4edda' : '#f8d7da'}; border-radius: 4px; font-weight: bold;">
+                        ${isCorrect ? '<i class="fas fa-check"></i> Benar' : '<i class="fas fa-times"></i> Salah'}
+                    </div>
+                `;
+                
+                reviewListEl.appendChild(reviewItem);
+            });
+            
+            // Scroll ke tinjauan jawaban
+            reviewContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Ulangi kuis
+        restartQuizBtn.addEventListener('click', () => {
+            resultsContainer.style.display = 'none';
+            reviewContainer.style.display = 'none';
+            startQuizBtn.style.display = 'inline-block';
+            quizContainer.style.display = 'none';
+            
+            // Reset timer
+            timerEl.style.backgroundColor = 'var(--primary)';
+            timerEl.textContent = 'Sisa Waktu: 90:00';
+        });
+        
+        // Lanjut belajar
+        continueLearningBtn.addEventListener('click', () => {
+            document.querySelector('[data-target="materi"]').click();
+        });
+        
+        // Inisialisasi halaman
+        document.addEventListener('DOMContentLoaded', () => {
+            // Tampilkan informasi jumlah soal
+            const soalCountElements = document.querySelectorAll('.soal-count');
+            soalCountElements.forEach(el => {
+                el.textContent = soalData.length;
+            });
+        });
+    </script>
+</body>
+</html>
